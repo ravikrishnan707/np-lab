@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0 (2026-12-19)
+
+- TSPLIB: `EDGE_WEIGHT_TYPE: GEO` instances are read and written, using
+  TSPLIB's degrees-and-minutes coordinate conversion and its spherical distance
+  formula in integer kilometres. Checked against the published optima for
+  `ulysses16` (6859) and `gr17` (2085), not only synthetic instances.
+  Contributed by @A3GlS in #21.
+- TSPLIB: `EDGE_WEIGHT_TYPE: ATT`, the pseudo-Euclidean distance TSPLIB uses for
+  `att48` and `att532`: `rij = sqrt((dx^2 + dy^2) / 10)`, rounded with the same
+  `nint` rule as `EUC_2D` and incremented when the rounded value falls below the
+  raw one. `docs/interop.md` and `docs/tutorial.md` list the supported types
+  again. Contributed by @shishir-katakam in #25.
+- CI: the test matrix and the classifiers cover Python 3.14. Contributed by
+  @A3GlS in #20.
+
 ## 0.9.0 (2026-12-18)
 
 - Command line: `python -m nplab tsp --file PATH` solves a TSPLIB instance, and
