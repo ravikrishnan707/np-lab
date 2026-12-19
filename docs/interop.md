@@ -55,10 +55,10 @@ Supported subset, stated plainly because TSPLIB is much larger than this:
 | Field | Supported |
 | --- | --- |
 | `TYPE` | `TSP`, `ATSP` |
-| `EDGE_WEIGHT_TYPE` | `EUC_2D`, `CEIL_2D`, `GEO`, `EXPLICIT` |
+| `EDGE_WEIGHT_TYPE` | `EUC_2D`, `CEIL_2D`, `GEO`, `ATT`, `EXPLICIT` |
 | `EDGE_WEIGHT_FORMAT` | `FULL_MATRIX`, `LOWER_DIAG_ROW`, `UPPER_ROW` |
 
-Anything else (`ATT`, `EUC_3D`, sparse explicit formats) raises a
+Anything else (`EUC_3D`, sparse explicit formats) raises a
 `ValueError` that names the supported set. Guessing a distance function would
 silently change the instance, which is worse than refusing it.
 
@@ -130,6 +130,11 @@ For `GEO`, coordinate rows contain latitude and longitude in degrees and
 minutes. For example, `12.30` means 12 degrees and 30 minutes. Distances
 use the [TSPLIB geographic distance formula](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/tsp/TSPFAQ.html)
 in integer kilometres. Writing a `GEO` instance preserves the coordinate format.
+
+For `ATT`, the pseudo-Euclidean distance is
+`rij = sqrt((xd^2 + yd^2) / 10)`, `tij = nint(rij)`, and `dij = tij + 1` when
+`tij < rij`, otherwise `tij`. The `nint` rounding matches the `EUC_2D` rule.
+Writing an `ATT` instance preserves the coordinate format.
 
 ## Comparing against the solvers people already use
 
